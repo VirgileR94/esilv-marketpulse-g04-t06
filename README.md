@@ -8,3 +8,7 @@ Comparative analysis of Visa, Mastercard and the S&P 500.
 - Virgile Regnier
 - Raphaël Lauret
 - Mehdi Tazi
+
+## Documentation
+
+[Project scope](docs/PROJECT_SCOPE.md)
