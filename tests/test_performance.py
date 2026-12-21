@@ -1,0 +1,56 @@
+import pandas as pd
+import pytest
+
+from analytics import performance
+
+
+def make_prices():
+    dates = pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-07"])
+    prices = pd.DataFrame(
+        {
+            "V": [100.0, 110.0, 99.0],
+            "MA": [200.0, 210.0, 230.0],
+            "SP500": [100.0, 105.0, 110.0],
+        },
+        index=dates,
+    )
+    prices.index.name = "date"
+    return prices
+
+
+def make_long_prices():
+    dates = pd.bdate_range("2025-01-01", "2025-12-31", name="date")
+    values = range(1, len(dates) + 1)
+    return pd.DataFrame({"V": values, "MA": values, "SP500": values}, index=dates)
+
+
+def test_select_one_month():
+    prices = make_long_prices()
+
+    result = performance.select_period(prices, "1M")
+
+    assert result.index[0] >= pd.Timestamp("2025-11-30")
+    assert result.index[-1] == pd.Timestamp("2025-12-31")
+
+
+def test_longer_period_has_more_dates():
+    prices = make_long_prices()
+
+    one_month = performance.select_period(prices, "1M")
+    six_months = performance.select_period(prices, "6M")
+    one_year = performance.select_period(prices, "1Y")
+
+    assert len(one_month) < len(six_months) < len(one_year)
+    assert len(one_year) == len(prices)
+
+
+def test_unknown_period():
+    with pytest.raises(ValueError, match="Unknown period"):
+        performance.select_period(make_prices(), "2Y")
+
+
+def test_not_enough_data_in_period():
+    prices = make_prices().iloc[:1]
+
+    with pytest.raises(ValueError, match="Not enough data"):
+        performance.select_period(prices, "1M")
