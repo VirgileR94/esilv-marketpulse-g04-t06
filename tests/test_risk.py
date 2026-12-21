@@ -25,3 +25,26 @@ def test_volatility_needs_three_prices():
 
     with pytest.raises(ValueError, match="At least three prices"):
         risk.annualized_volatility(prices)
+
+
+def test_drawdown():
+    prices = make_prices([100.0, 120.0, 90.0, 130.0, 117.0])
+
+    result = risk.drawdown(prices)
+
+    assert result["V"].tolist() == pytest.approx([0.0, 0.0, -0.25, 0.0, -0.10])
+
+
+def test_max_drawdown():
+    prices = make_prices([100.0, 120.0, 90.0, 130.0, 117.0])
+
+    result = risk.max_drawdown(prices)
+
+    assert result["V"] == pytest.approx(-0.25)
+
+
+def test_max_drawdown_needs_two_prices():
+    prices = make_prices([100.0])
+
+    with pytest.raises(ValueError, match="At least two prices"):
+        risk.max_drawdown(prices)
