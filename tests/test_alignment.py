@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from analytics.alignment import align_prices
+from analytics.alignment import align_prices, load_aligned_prices
 
 
 def make_prices(dates, values):
@@ -86,3 +86,12 @@ def test_negative_price():
 
     with pytest.raises(ValueError, match="strictly positive"):
         align_prices(prices)
+
+
+def test_load_aligned_prices_offline(monkeypatch):
+    monkeypatch.setattr("analytics.alignment.fetch_all_prices", sample_prices)
+
+    result = load_aligned_prices()
+
+    assert len(result) == 3
+    assert result.columns.tolist() == ["V", "MA", "SP500"]

@@ -1,6 +1,7 @@
 import pandas as pd
 
 from data.instruments import INSTRUMENTS
+from data.yahoo_provider import fetch_all_prices
 
 TICKERS = list(INSTRUMENTS)
 MIN_COMMON_DATES = 2
@@ -42,3 +43,9 @@ def align_prices(prices):
         raise ValueError("Prices must be strictly positive")
 
     return aligned
+
+
+def load_aligned_prices():
+    """Download the market data and align it on common trading dates."""
+    prices = fetch_all_prices()
+    return align_prices(prices)
