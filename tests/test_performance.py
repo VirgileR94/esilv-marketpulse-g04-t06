@@ -54,3 +54,35 @@ def test_not_enough_data_in_period():
 
     with pytest.raises(ValueError, match="Not enough data"):
         performance.select_period(prices, "1M")
+
+
+def test_daily_returns():
+    result = performance.daily_returns(make_prices())
+
+    assert len(result) == 2
+    assert result["V"].tolist() == pytest.approx([0.10, -0.10])
+    assert result["SP500"].iloc[0] == pytest.approx(0.05)
+
+
+def test_cumulative_performance():
+    result = performance.cumulative_performance(make_prices())
+
+    assert result["V"].tolist() == pytest.approx([0.0, 0.10, -0.01])
+    assert result["MA"].iloc[-1] == pytest.approx(0.15)
+
+
+def test_base_100():
+    result = performance.base_100(make_prices())
+
+    assert result.iloc[0].tolist() == [100.0, 100.0, 100.0]
+    assert result["V"].tolist() == pytest.approx([100.0, 110.0, 99.0])
+    assert result["MA"].iloc[-1] == pytest.approx(115.0)
+
+
+def test_base_100_starts_at_selected_period():
+    prices = make_prices().iloc[1:]
+
+    result = performance.base_100(prices)
+
+    assert result.iloc[0].tolist() == [100.0, 100.0, 100.0]
+    assert result["V"].iloc[-1] == pytest.approx(90.0)

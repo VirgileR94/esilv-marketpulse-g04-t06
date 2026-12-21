@@ -21,3 +21,19 @@ def select_period(prices, period):
         raise ValueError(f"Not enough data for the period {period}")
 
     return selected
+
+
+def daily_returns(prices):
+    """Daily returns in decimal form: P(t) / P(t-1) - 1."""
+    returns = prices / prices.shift(1) - 1
+    return returns.dropna()
+
+
+def cumulative_performance(prices):
+    """Cumulative performance in decimal form: P(t) / P(0) - 1."""
+    return prices / prices.iloc[0] - 1
+
+
+def base_100(prices):
+    """Prices rebased to 100 on the first date: 100 * P(t) / P(0)."""
+    return 100 * prices / prices.iloc[0]
