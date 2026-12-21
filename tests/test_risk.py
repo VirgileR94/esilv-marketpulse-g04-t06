@@ -48,3 +48,36 @@ def test_max_drawdown_needs_two_prices():
 
     with pytest.raises(ValueError, match="At least two prices"):
         risk.max_drawdown(prices)
+
+
+def test_constant_prices_have_no_risk():
+    prices = make_prices([100.0, 100.0, 100.0, 100.0])
+
+    assert risk.annualized_volatility(prices)["V"] == pytest.approx(0.0)
+    assert risk.max_drawdown(prices)["V"] == pytest.approx(0.0)
+
+
+def test_rising_prices_have_no_drawdown():
+    prices = make_prices([100.0, 105.0, 110.0, 120.0])
+
+    assert risk.max_drawdown(prices)["V"] == pytest.approx(0.0)
+
+
+def test_risk_does_not_depend_on_price_level():
+    prices = make_prices([100.0, 120.0, 90.0, 130.0, 117.0])
+    bigger_prices = prices * 50
+
+    assert risk.annualized_volatility(bigger_prices)["V"] == pytest.approx(
+        risk.annualized_volatility(prices)["V"]
+    )
+    assert risk.max_drawdown(bigger_prices)["V"] == pytest.approx(
+        risk.max_drawdown(prices)["V"]
+    )
+
+
+def test_max_drawdown_is_between_minus_one_and_zero():
+    prices = make_prices([100.0, 120.0, 90.0, 130.0, 117.0])
+
+    result = risk.max_drawdown(prices)
+
+    assert ((result <= 0) & (result >= -1)).all()
