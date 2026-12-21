@@ -37,3 +37,15 @@ def cumulative_performance(prices):
 def base_100(prices):
     """Prices rebased to 100 on the first date: 100 * P(t) / P(0)."""
     return 100 * prices / prices.iloc[0]
+
+
+def total_performance(prices):
+    """Performance over the whole period in decimal form, one value per column."""
+    return prices.iloc[-1] / prices.iloc[0] - 1
+
+
+def relative_performance(prices, benchmark=BENCHMARK):
+    """Performance of each stock minus the benchmark, in percentage points."""
+    performance = total_performance(prices)
+    stocks = performance.drop(benchmark)
+    return 100 * (stocks - performance[benchmark])

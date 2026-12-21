@@ -86,3 +86,19 @@ def test_base_100_starts_at_selected_period():
 
     assert result.iloc[0].tolist() == [100.0, 100.0, 100.0]
     assert result["V"].iloc[-1] == pytest.approx(90.0)
+
+
+def test_total_performance():
+    result = performance.total_performance(make_prices())
+
+    assert result["V"] == pytest.approx(-0.01)
+    assert result["MA"] == pytest.approx(0.15)
+    assert result["SP500"] == pytest.approx(0.10)
+
+
+def test_relative_performance():
+    result = performance.relative_performance(make_prices())
+
+    assert result.index.tolist() == ["V", "MA"]
+    assert result["V"] == pytest.approx(-11.0)
+    assert result["MA"] == pytest.approx(5.0)
