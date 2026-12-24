@@ -1,0 +1,143 @@
+/* Dash loads this file automatically */
+
+:root {
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --text-light: #52606d;
+  --border: #d9e0e7;
+  --accent: #1f3a5f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  color: var(--accent);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.subtitle,
+.symbol,
+.caption,
+.dates,
+.indicator dt,
+footer {
+  color: var(--text-light);
+}
+
+.symbol,
+.caption,
+.dates,
+footer {
+  font-size: 14px;
+}
+
+.dates {
+  margin: 24px 0 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card,
+.panel,
+.message {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* The top border uses the color of the instrument in the chart */
+.card {
+  border-top: 4px solid;
+}
+
+.performance {
+  margin-top: 12px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card dl {
+  margin-top: 16px;
+}
+
+.indicator {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.indicator dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panel {
+  margin-top: 16px;
+}
+
+.chart {
+  height: 440px;
+}
+
+.message {
+  margin-top: 24px;
+  border-left: 4px solid #b42318;
+}
+
+footer {
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    height: 380px;
+  }
+}
