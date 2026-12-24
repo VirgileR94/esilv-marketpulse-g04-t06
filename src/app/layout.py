@@ -11,6 +11,10 @@ from data.instruments import INSTRUMENTS
 
 SOURCE = "Yahoo Finance"
 
+# The values are the periods accepted by select_period()
+PERIODS = {"1M": "1 month", "3M": "3 months", "6M": "6 months", "1Y": "1 year"}
+DEFAULT_PERIOD = "1Y"
+
 
 def format_percent(value):
     """Display a decimal value in percent: 0.05 becomes +5.00%."""
@@ -118,8 +122,23 @@ def create_message(text):
     )
 
 
-def create_layout(content):
-    """Whole page: header, content and notes about the data."""
+def create_period_selector():
+    return html.Fieldset(
+        [
+            html.Legend("Period"),
+            dcc.RadioItems(
+                id="period",
+                options=PERIODS,
+                value=DEFAULT_PERIOD,
+                inline=True,
+                className="periods",
+            ),
+        ]
+    )
+
+
+def create_layout():
+    """Whole page. The callbacks fill the results for the selected period."""
     return html.Main(
         [
             html.Header(
@@ -131,7 +150,13 @@ def create_layout(content):
                     ),
                 ]
             ),
-            html.Div(content, id="results"),
+            create_period_selector(),
+            # The previous results stay visible while the new ones are loading
+            dcc.Loading(
+                html.Div(id="results"),
+                overlay_style={"visibility": "visible", "opacity": 0.5},
+                delay_show=300,
+            ),
             html.Footer(
                 [
                     html.P(

@@ -61,8 +61,59 @@ footer {
   font-size: 14px;
 }
 
+fieldset {
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* "#period" is needed to replace the default Dash style of the options */
+#period label {
+  align-items: center;
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#period label:hover {
+  border-color: var(--accent);
+}
+
+#period label:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+#period input {
+  accent-color: var(--accent);
+}
+
+/* Room for the loading animation before the first results */
+#results {
+  min-height: 240px;
+}
+
 .dates {
-  margin: 24px 0 12px;
+  margin: 16px 0 12px;
 }
 
 .cards {
