@@ -1,7 +1,7 @@
-yfinance
-pandas
-numpy
-dash
-plotly
-pytest
-ruff
+yfinance==1.9.0
+pandas==3.1.2
+numpy==2.6.0
+dash==4.5.2
+plotly==7.3.0
+pytest==9.2.0
+ruff==0.17.8
