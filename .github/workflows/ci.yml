@@ -56,6 +56,15 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check that the tag is on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main, release cancelled."
+            exit 1
+          fi
 
       - name: Build source archive
         run: git archive --format=zip --output="marketpulse-${GITHUB_REF_NAME}.zip" "$GITHUB_SHA"
